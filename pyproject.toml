@@ -1,0 +1,48 @@
+[project]
+name = "sarah-desktop-ai"
+version = "0.1.0"
+description = "Terminal-first desktop AI assistant Sarah."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "requests>=2.32.0",
+  "python-dotenv>=1.0.1",
+  "pydantic>=2.8.0",
+  "PyYAML>=6.0.2",
+]
+
+[project.optional-dependencies]
+audio = [
+  "sounddevice>=0.5.1",
+  "webrtcvad>=2.0.10",
+  "faster-whisper>=1.0.3",
+  "numpy>=2.1.0",
+  "google-cloud-speech>=2.31.0",
+]
+voice = [
+  "elevenlabs>=1.7.0",
+  "pyttsx3>=2.99",
+  "playsound==1.2.2",
+]
+automation = [
+  "playwright>=1.49.0",
+  "pywinauto>=0.6.9",
+  "psutil>=6.1.0",
+]
+dev = [
+  "pytest>=8.3.0",
+  "pytest-asyncio>=0.24.0",
+]
+
+[project.scripts]
+sarah = "sarah.cli:main"
+
+[build-system]
+requires = ["setuptools>=70.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
